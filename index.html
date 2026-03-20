@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andreas Lång — Visblues & Swedish Roots | Echological.fm</title>
+<meta name="description" content="Andreas Lång is a Swedish singer-songwriter creating honest music at the crossroads of visa, blues, and organic roots. Booking via Echological.fm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #151618;
+    --bg-elevated: #1C1D20;
+    --bg-card: #222326;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #E8E4DE;
+    --text-secondary: #A8A29A;
+    --text-muted: #6E6A64;
+    --accent: #A0825C;
+    --accent-light: #B89872;
+    --accent-glow: rgba(160, 130, 92, 0.12);
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(21, 22, 24, 0.92); backdrop-filter: blur(12px); }
+  .nav-brand { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-brand a { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-brand a:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 2.5rem 6rem;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, var(--accent-glow), transparent 55%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 650px; }
+  .hero-genre {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400; line-height: 1.1; margin-bottom: 1.25rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-tagline {
+    font-family: var(--serif); font-size: 1.15rem; font-weight: 400;
+    font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text); text-decoration: none;
+    border-bottom: 1.5px solid var(--accent); padding-bottom: 3px;
+    transition: color 0.3s;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .hero-cta:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2.5rem; }
+  .inner { max-width: 860px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; line-height: 1.25; margin-bottom: 2rem; }
+
+  /* ── BIO ── */
+  .bio { background: var(--bg-elevated); }
+  .bio-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+  .bio p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.7; }
+  .bio-aside { padding-left: 2rem; border-left: 1px solid var(--border); }
+  .bio-aside blockquote { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; font-style: italic; line-height: 1.4; color: var(--text); margin-bottom: 0.5rem; }
+  .bio-aside .attr { font-size: 0.78rem; color: var(--text-muted); }
+  .detail-row { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  .detail { display: flex; gap: 0.75rem; }
+  .detail .lbl { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); min-width: 85px; }
+  .detail .val { font-size: 0.9rem; color: var(--text-secondary); }
+
+  /* ── COLLABS ── */
+  .collabs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .collab {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 1.75rem 1.5rem; transition: border-color 0.3s;
+  }
+  .collab:hover { border-color: var(--border-hover); }
+  .collab h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .collab .role { font-size: 0.72rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .collab p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── OFFERINGS ── */
+  .offerings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .offering {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 2rem 1.75rem; transition: border-color 0.3s, transform 0.25s;
+  }
+  .offering:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+  .offering h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; margin-bottom: 0.4rem; }
+  .offering .sub { font-size: 0.75rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+  .offering p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; }
+
+  /* ── RELEASES ── */
+  .releases { background: var(--bg-elevated); }
+  .release-list { display: flex; flex-direction: column; gap: 1rem; }
+  .release {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center;
+    padding: 1.25rem 0; border-bottom: 1px solid var(--border);
+  }
+  .release-year { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; min-width: 55px; }
+  .release-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; }
+  .release-note { font-size: 0.82rem; color: var(--text-muted); }
+  .release-type { font-size: 0.72rem; color: var(--accent); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── LISTEN ── */
+  .listen-links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
+  .listen-link {
+    font-size: 0.85rem; font-weight: 500; color: var(--accent);
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .listen-link:hover { opacity: 0.75; }
+
+  /* ── BOOKING ── */
+  .booking-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .booking p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+  .booking-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.85rem; font-weight: 500; color: var(--accent);
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .booking-link:hover { opacity: 0.75; }
+  .booking-refs h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .ref-list { list-style: none; }
+  .ref-list li { font-size: 0.88rem; color: var(--text-secondary); padding: 0.35rem 0; border-bottom: 1px solid var(--border); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem; text-align: center; font-size: 0.78rem;
+    color: var(--text-muted); border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .bio-grid, .collabs-grid, .offerings-grid, .booking-content { grid-template-columns: 1fr; }
+    .release { grid-template-columns: auto 1fr; }
+    .release-type { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-brand">
+    <a href="https://echological.fm">Echological.fm</a>
+    <a href="https://echological.fm/andreaslang/epk/">EPK</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#offerings">Offerings</a></li>
+    <li><a href="#releases">Releases</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-genre">Visblues · Singer-songwriter · Swedish roots</div>
+    <h1>Andreas Lång</h1>
+    <p class="hero-tagline">"Where Swedish melancholy meets the grit of the Blues — with a touch of humor and darkness."</p>
+    <a href="#booking" class="hero-cta">Inquire now →</a>
+  </div>
+</section>
+
+<section class="bio" id="about">
+  <div class="inner reveal">
+    <div class="section-label">The artist</div>
+    <div class="bio-grid">
+      <div>
+        <p>
+          Andreas Lång creates music for the late nights and the early mornings. A veteran
+          of the Swedish roots scene, he has carved out a niche that honors the legacy
+          of Swedish songwriting — Cornelis, Afzelius — while injecting it with a modern,
+          blues-tinged sensibility.
+        </p>
+        <p>
+          His artistic breakthrough came through a deep creative partnership with producer
+          Jonas Christophs. Together they crafted the "Visblues" sound — stripped-back yet
+          rich in texture. This sound reached new heights with the involvement of celebrated
+          singer Sharon Dyall, who has lent her voice to several key tracks.
+        </p>
+        <p>
+          Andreas is not limited to one genre. His versatility spans collaborations with
+          Sweden's premier folk flutist Göran Månsson, and a crossover into the electronic
+          scene with psychill artist Moonkin. Whether performing solo or with his band,
+          critics praise his ability to balance humor and darkness — making his shows a
+          deeply human experience.
+        </p>
+      </div>
+      <div class="bio-aside">
+        <blockquote>"Humor och svärta i perfekt balans."</blockquote>
+        <span class="attr">— Swedish press</span>
+        <div class="detail-row">
+          <div class="detail"><span class="lbl">Base</span><span class="val">Stockholm, Sweden</span></div>
+          <div class="detail"><span class="lbl">Genre</span><span class="val">Visblues / Roots / Organic Pop</span></div>
+          <div class="detail"><span class="lbl">Producer</span><span class="val">Jonas Christophs</span></div>
+          <div class="detail"><span class="lbl">Streaming</span><span class="val">Spotify · Apple Music</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collabs" id="collabs">
+  <div class="inner">
+    <div class="section-label reveal">Collaborations</div>
+    <h2 class="section-title reveal">An artist who bridges worlds</h2>
+    <div class="collabs-grid reveal">
+      <div class="collab">
+        <h3>Sharon Dyall</h3>
+        <div class="role">The soul connection</div>
+        <p>One of Sweden's most respected vocalists features on key tracks, adding a layer of jazz/soul sophistication.</p>
+      </div>
+      <div class="collab">
+        <h3>Göran Månsson</h3>
+        <div class="role">The folk connection</div>
+        <p>Collaboration on "Sent på jorden" with this legendary flutist solidifies Andreas's standing in the Nordic folk community.</p>
+      </div>
+      <div class="collab">
+        <h3>Moonkin</h3>
+        <div class="role">The electronic connection</div>
+        <p>The remix of "Moonlight Run" places Andreas in a downtempo/psychill context — suitable for chill stages at conscious festivals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="releases" id="releases">
+  <div class="inner">
+    <div class="section-label reveal">Discography</div>
+    <h2 class="section-title reveal">Key releases</h2>
+    <div class="release-list reveal">
+      <div class="release">
+        <span class="release-year">2024</span>
+        <div>
+          <div class="release-title">Stina</div>
+          <div class="release-note">feat. Johann Laux & Daniel Svensson</div>
+        </div>
+        <span class="release-type">Single</span>
+      </div>
+      <div class="release">
+        <span class="release-year">2024</span>
+        <div>
+          <div class="release-title">Uppknäppt Blues</div>
+          <div class="release-note">The unbuttoned approach to blues</div>
+        </div>
+        <span class="release-type">Single</span>
+      </div>
+      <div class="release">
+        <span class="release-year">2021</span>
+        <div>
+          <div class="release-title">Nästan bara nästan blues / Tom's Garage</div>
+          <div class="release-note">feat. Sharon Dyall · Definitive cross-genre collection</div>
+        </div>
+        <span class="release-type">Album</span>
+      </div>
+    </div>
+    <div class="listen-links reveal">
+      <a href="https://open.spotify.com/artist/5kulDClkr4zSJaLe7jnh9j" class="listen-link" target="_blank">Spotify ↗</a>
+      <a href="https://music.apple.com/us/artist/andreas-l%C3%A5ng/1490003206" class="listen-link" target="_blank">Apple Music ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="offerings-section" id="offerings">
+  <div class="inner">
+    <div class="section-label reveal">Performance offerings</div>
+    <h2 class="section-title reveal">Two formats</h2>
+    <div class="offerings-grid reveal">
+      <div class="offering">
+        <h3>The Troubadour</h3>
+        <div class="sub">Solo</div>
+        <p>Andreas in his purest form. Intimate storytelling, acoustic guitar, direct connection. Humor and darkness take center stage. Ideal for visrum, dinners, libraries, intimate clubs.</p>
+      </div>
+      <div class="offering">
+        <h3>Andreas Lång & Friends</h3>
+        <div class="sub">Band / Trio</div>
+        <p>Accompanied by key collaborators like Jonas Christophs. Dynamic, musical — the studio sound brought to the stage. For festivals, summer stages, and cultural events.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="inner">
+    <div class="section-label reveal">Booking</div>
+    <h2 class="section-title reveal">Bring Andreas to your stage</h2>
+    <div class="booking-content reveal">
+      <div>
+        <p>
+          Andreas fits a traditional folk festival lineup just as easily as a blues/roots
+          stage or a chill-out zone. The association with Sharon Dyall serves as a seal
+          of quality that resonates with broader audiences. In a world of polished pop,
+          Andreas offers something gritty, real, and deeply human.
+        </p>
+        <a href="mailto:bookings@echological.fm" class="booking-link">bookings@echological.fm ↗</a>
+      </div>
+      <div class="booking-refs">
+        <h4>Live references</h4>
+        <ul class="ref-list">
+          <li>Hökis Visrum, Stockholm</li>
+          <li>Riksförbundet Visan i Sverige</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> · Base: Stockholm, Sweden</p>
+</footer>
+
+<script>
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60));
+  const obs = new IntersectionObserver(entries => entries.forEach((e,i) => { if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)} }), {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
