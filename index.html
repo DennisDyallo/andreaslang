@@ -52,6 +52,14 @@
   .nav-links { display: flex; gap: 1.75rem; list-style: none; }
   .nav-links a { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s; }
   .nav-links a:hover { color: var(--accent); }
+  .lang-switch {
+    font-size: 0.75rem; font-weight: 500; color: var(--text-secondary);
+    border: 1px solid var(--border); padding: 8px 16px; border-radius: 50px;
+    transition: border-color 0.3s; cursor: pointer;
+  }
+  .lang-switch:hover { border-color: var(--accent); }
+  .lang-switch span { cursor: pointer; transition: color 0.3s; }
+  .lang-switch span.active { color: var(--accent); font-weight: 700; }
 
   /* ── HERO ── */
   .hero {
@@ -196,40 +204,43 @@
     <a href="https://echological.fm/andreaslang/epk/">EPK</a>
   </div>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#offerings">Offerings</a></li>
-    <li><a href="#releases">Releases</a></li>
-    <li><a href="#booking">Booking</a></li>
+    <li><a href="#about" data-i18n="nav_about">About</a></li>
+    <li><a href="#offerings" data-i18n="nav_offerings">Offerings</a></li>
+    <li><a href="#releases" data-i18n="nav_releases">Releases</a></li>
+    <li><a href="#booking" data-i18n="nav_booking">Booking</a></li>
   </ul>
+  <div class="lang-switch">
+    <span class="active" data-lang="en">EN</span> | <span data-lang="sv">SV</span>
+  </div>
 </nav>
 
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-genre">Visblues · Singer-songwriter · Swedish roots</div>
+    <div class="hero-genre" data-i18n="hero_genre">Visblues · Singer-songwriter · Swedish roots</div>
     <h1>Andreas Lång</h1>
-    <p class="hero-tagline">"Where Swedish melancholy meets the grit of the Blues — with a touch of humor and darkness."</p>
-    <a href="#booking" class="hero-cta">Inquire now →</a>
+    <p class="hero-tagline" data-i18n="hero_tagline">"Where Swedish melancholy meets the grit of the Blues — with a touch of humor and darkness."</p>
+    <a href="#booking" class="hero-cta" data-i18n="hero_cta">Inquire now →</a>
   </div>
 </section>
 
 <section class="bio" id="about">
   <div class="inner reveal">
-    <div class="section-label">The artist</div>
+    <div class="section-label" data-i18n="bio_label">The artist</div>
     <div class="bio-grid">
       <div>
-        <p>
+        <p data-i18n="bio_p1">
           Andreas Lång creates music for the late nights and the early mornings. A veteran
           of the Swedish roots scene, he has carved out a niche that honors the legacy
           of Swedish songwriting — Cornelis, Afzelius — while injecting it with a modern,
           blues-tinged sensibility.
         </p>
-        <p>
+        <p data-i18n="bio_p2">
           His artistic breakthrough came through a deep creative partnership with producer
           Jonas Christophs. Together they crafted the "Visblues" sound — stripped-back yet
           rich in texture. This sound reached new heights with the involvement of celebrated
           singer Sharon Dyall, who has lent her voice to several key tracks.
         </p>
-        <p>
+        <p data-i18n="bio_p3">
           Andreas is not limited to one genre. His versatility spans collaborations with
           Sweden's premier folk flutist Göran Månsson, and a crossover into the electronic
           scene with psychill artist Moonkin. Whether performing solo or with his band,
@@ -239,12 +250,12 @@
       </div>
       <div class="bio-aside">
         <blockquote>"Humor och svärta i perfekt balans."</blockquote>
-        <span class="attr">— Swedish press</span>
+        <span class="attr" data-i18n="bio_attr">— Swedish press</span>
         <div class="detail-row">
-          <div class="detail"><span class="lbl">Base</span><span class="val">Stockholm, Sweden</span></div>
-          <div class="detail"><span class="lbl">Genre</span><span class="val">Visblues / Roots / Organic Pop</span></div>
-          <div class="detail"><span class="lbl">Producer</span><span class="val">Jonas Christophs</span></div>
-          <div class="detail"><span class="lbl">Streaming</span><span class="val">Spotify · Apple Music</span></div>
+          <div class="detail"><span class="lbl" data-i18n="bio_base_lbl">Base</span><span class="val" data-i18n="bio_base_val">Stockholm, Sweden</span></div>
+          <div class="detail"><span class="lbl" data-i18n="bio_genre_lbl">Genre</span><span class="val">Visblues / Roots / Organic Pop</span></div>
+          <div class="detail"><span class="lbl" data-i18n="bio_producer_lbl">Producer</span><span class="val">Jonas Christophs</span></div>
+          <div class="detail"><span class="lbl" data-i18n="bio_streaming_lbl">Streaming</span><span class="val">Spotify · Apple Music</span></div>
         </div>
       </div>
     </div>
@@ -253,23 +264,23 @@
 
 <section class="collabs" id="collabs">
   <div class="inner">
-    <div class="section-label reveal">Collaborations</div>
-    <h2 class="section-title reveal">An artist who bridges worlds</h2>
+    <div class="section-label reveal" data-i18n="collabs_label">Collaborations</div>
+    <h2 class="section-title reveal" data-i18n="collabs_title">An artist who bridges worlds</h2>
     <div class="collabs-grid reveal">
       <div class="collab">
         <h3>Sharon Dyall</h3>
-        <div class="role">The soul connection</div>
-        <p>One of Sweden's most respected vocalists features on key tracks, adding a layer of jazz/soul sophistication.</p>
+        <div class="role" data-i18n="collab_sharon_role">The soul connection</div>
+        <p data-i18n="collab_sharon_desc">One of Sweden's most respected vocalists features on key tracks, adding a layer of jazz/soul sophistication.</p>
       </div>
       <div class="collab">
         <h3>Göran Månsson</h3>
-        <div class="role">The folk connection</div>
-        <p>Collaboration on "Sent på jorden" with this legendary flutist solidifies Andreas's standing in the Nordic folk community.</p>
+        <div class="role" data-i18n="collab_goran_role">The folk connection</div>
+        <p data-i18n="collab_goran_desc">Collaboration on "Sent på jorden" with this legendary flutist solidifies Andreas's standing in the Nordic folk community.</p>
       </div>
       <div class="collab">
         <h3>Moonkin</h3>
-        <div class="role">The electronic connection</div>
-        <p>The remix of "Moonlight Run" places Andreas in a downtempo/psychill context — suitable for chill stages at conscious festivals.</p>
+        <div class="role" data-i18n="collab_moonkin_role">The electronic connection</div>
+        <p data-i18n="collab_moonkin_desc">The remix of "Moonlight Run" places Andreas in a downtempo/psychill context — suitable for chill stages at conscious festivals.</p>
       </div>
     </div>
   </div>
@@ -277,14 +288,14 @@
 
 <section class="releases" id="releases">
   <div class="inner">
-    <div class="section-label reveal">Discography</div>
-    <h2 class="section-title reveal">Key releases</h2>
+    <div class="section-label reveal" data-i18n="releases_label">Discography</div>
+    <h2 class="section-title reveal" data-i18n="releases_title">Key releases</h2>
     <div class="release-list reveal">
       <div class="release">
         <span class="release-year">2024</span>
         <div>
           <div class="release-title">Stina</div>
-          <div class="release-note">feat. Johann Laux & Daniel Svensson</div>
+          <div class="release-note" data-i18n="release_stina_note">feat. Johann Laux & Daniel Svensson</div>
         </div>
         <span class="release-type">Single</span>
       </div>
@@ -292,7 +303,7 @@
         <span class="release-year">2024</span>
         <div>
           <div class="release-title">Uppknäppt Blues</div>
-          <div class="release-note">The unbuttoned approach to blues</div>
+          <div class="release-note" data-i18n="release_uppknappt_note">The unbuttoned approach to blues</div>
         </div>
         <span class="release-type">Single</span>
       </div>
@@ -300,7 +311,7 @@
         <span class="release-year">2021</span>
         <div>
           <div class="release-title">Nästan bara nästan blues / Tom's Garage</div>
-          <div class="release-note">feat. Sharon Dyall · Definitive cross-genre collection</div>
+          <div class="release-note" data-i18n="release_nbbn_note">feat. Sharon Dyall · Definitive cross-genre collection</div>
         </div>
         <span class="release-type">Album</span>
       </div>
@@ -314,18 +325,18 @@
 
 <section class="offerings-section" id="offerings">
   <div class="inner">
-    <div class="section-label reveal">Performance offerings</div>
-    <h2 class="section-title reveal">Two formats</h2>
+    <div class="section-label reveal" data-i18n="offerings_label">Performance offerings</div>
+    <h2 class="section-title reveal" data-i18n="offerings_title">Two formats</h2>
     <div class="offerings-grid reveal">
       <div class="offering">
-        <h3>The Troubadour</h3>
-        <div class="sub">Solo</div>
-        <p>Andreas in his purest form. Intimate storytelling, acoustic guitar, direct connection. Humor and darkness take center stage. Ideal for visrum, dinners, libraries, intimate clubs.</p>
+        <h3 data-i18n="offering_troubadour_title">The Troubadour</h3>
+        <div class="sub" data-i18n="offering_troubadour_sub">Solo</div>
+        <p data-i18n="offering_troubadour_desc">Andreas in his purest form. Intimate storytelling, acoustic guitar, direct connection. Humor and darkness take center stage. Ideal for visrum, dinners, libraries, intimate clubs.</p>
       </div>
       <div class="offering">
-        <h3>Andreas Lång & Friends</h3>
-        <div class="sub">Band / Trio</div>
-        <p>Accompanied by key collaborators like Jonas Christophs. Dynamic, musical — the studio sound brought to the stage. For festivals, summer stages, and cultural events.</p>
+        <h3 data-i18n="offering_friends_title">Andreas Lång & Friends</h3>
+        <div class="sub" data-i18n="offering_friends_sub">Band / Trio</div>
+        <p data-i18n="offering_friends_desc">Accompanied by key collaborators like Jonas Christophs. Dynamic, musical — the studio sound brought to the stage. For festivals, summer stages, and cultural events.</p>
       </div>
     </div>
   </div>
@@ -333,11 +344,11 @@
 
 <section class="booking" id="booking">
   <div class="inner">
-    <div class="section-label reveal">Booking</div>
-    <h2 class="section-title reveal">Bring Andreas to your stage</h2>
+    <div class="section-label reveal" data-i18n="booking_label">Booking</div>
+    <h2 class="section-title reveal" data-i18n="booking_title">Bring Andreas to your stage</h2>
     <div class="booking-content reveal">
       <div>
-        <p>
+        <p data-i18n="booking_text">
           Andreas fits a traditional folk festival lineup just as easily as a blues/roots
           stage or a chill-out zone. The association with Sharon Dyall serves as a seal
           of quality that resonates with broader audiences. In a world of polished pop,
@@ -346,7 +357,7 @@
         <a href="mailto:bookings@echological.fm" class="booking-link">bookings@echological.fm ↗</a>
       </div>
       <div class="booking-refs">
-        <h4>Live references</h4>
+        <h4 data-i18n="booking_refs_title">Live references</h4>
         <ul class="ref-list">
           <li>Hökis Visrum, Stockholm</li>
           <li>Riksförbundet Visan i Sverige</li>
@@ -357,14 +368,140 @@
 </section>
 
 <footer>
-  <p>Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> · Base: Stockholm, Sweden</p>
+  <p data-i18n-html="footer_text">Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> · Base: Stockholm, Sweden</p>
 </footer>
 
 <script>
+  // Nav scroll effect
   document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
   window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60));
+
+  // Reveal animations
   const obs = new IntersectionObserver(entries => entries.forEach((e,i) => { if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)} }), {threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Translations
+  const T = {
+    en: {
+      nav_about: 'About',
+      nav_offerings: 'Offerings',
+      nav_releases: 'Releases',
+      nav_booking: 'Booking',
+      hero_genre: 'Visblues \u00b7 Singer-songwriter \u00b7 Swedish roots',
+      hero_tagline: '\u201cWhere Swedish melancholy meets the grit of the Blues \u2014 with a touch of humor and darkness.\u201d',
+      hero_cta: 'Inquire now \u2192',
+      bio_label: 'The artist',
+      bio_p1: 'Andreas L\u00e5ng creates music for the late nights and the early mornings. A veteran of the Swedish roots scene, he has carved out a niche that honors the legacy of Swedish songwriting \u2014 Cornelis, Afzelius \u2014 while injecting it with a modern, blues-tinged sensibility.',
+      bio_p2: 'His artistic breakthrough came through a deep creative partnership with producer Jonas Christophs. Together they crafted the \u201cVisblues\u201d sound \u2014 stripped-back yet rich in texture. This sound reached new heights with the involvement of celebrated singer Sharon Dyall, who has lent her voice to several key tracks.',
+      bio_p3: 'Andreas is not limited to one genre. His versatility spans collaborations with Sweden\u2019s premier folk flutist G\u00f6ran M\u00e5nsson, and a crossover into the electronic scene with psychill artist Moonkin. Whether performing solo or with his band, critics praise his ability to balance humor and darkness \u2014 making his shows a deeply human experience.',
+      bio_attr: '\u2014 Swedish press',
+      bio_base_lbl: 'Base',
+      bio_base_val: 'Stockholm, Sweden',
+      bio_genre_lbl: 'Genre',
+      bio_producer_lbl: 'Producer',
+      bio_streaming_lbl: 'Streaming',
+      collabs_label: 'Collaborations',
+      collabs_title: 'An artist who bridges worlds',
+      collab_sharon_role: 'The soul connection',
+      collab_sharon_desc: 'One of Sweden\u2019s most respected vocalists features on key tracks, adding a layer of jazz/soul sophistication.',
+      collab_goran_role: 'The folk connection',
+      collab_goran_desc: 'Collaboration on \u201cSent p\u00e5 jorden\u201d with this legendary flutist solidifies Andreas\u2019s standing in the Nordic folk community.',
+      collab_moonkin_role: 'The electronic connection',
+      collab_moonkin_desc: 'The remix of \u201cMoonlight Run\u201d places Andreas in a downtempo/psychill context \u2014 suitable for chill stages at conscious festivals.',
+      releases_label: 'Discography',
+      releases_title: 'Key releases',
+      release_stina_note: 'feat. Johann Laux & Daniel Svensson',
+      release_uppknappt_note: 'The unbuttoned approach to blues',
+      release_nbbn_note: 'feat. Sharon Dyall \u00b7 Definitive cross-genre collection',
+      offerings_label: 'Performance offerings',
+      offerings_title: 'Two formats',
+      offering_troubadour_title: 'The Troubadour',
+      offering_troubadour_sub: 'Solo',
+      offering_troubadour_desc: 'Andreas in his purest form. Intimate storytelling, acoustic guitar, direct connection. Humor and darkness take center stage. Ideal for visrum, dinners, libraries, intimate clubs.',
+      offering_friends_title: 'Andreas L\u00e5ng & Friends',
+      offering_friends_sub: 'Band / Trio',
+      offering_friends_desc: 'Accompanied by key collaborators like Jonas Christophs. Dynamic, musical \u2014 the studio sound brought to the stage. For festivals, summer stages, and cultural events.',
+      booking_label: 'Booking',
+      booking_title: 'Bring Andreas to your stage',
+      booking_text: 'Andreas fits a traditional folk festival lineup just as easily as a blues/roots stage or a chill-out zone. The association with Sharon Dyall serves as a seal of quality that resonates with broader audiences. In a world of polished pop, Andreas offers something gritty, real, and deeply human.',
+      booking_refs_title: 'Live references',
+      footer_text: 'Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> \u00b7 Base: Stockholm, Sweden',
+      page_title: 'Andreas L\u00e5ng \u2014 Visblues & Swedish Roots | Echological.fm',
+      meta_desc: 'Andreas L\u00e5ng is a Swedish singer-songwriter creating honest music at the crossroads of visa, blues, and organic roots. Booking via Echological.fm.'
+    },
+    sv: {
+      nav_about: 'Om',
+      nav_offerings: 'Erbjudanden',
+      nav_releases: 'Releaser',
+      nav_booking: 'Bokning',
+      hero_genre: 'Visblues \u00b7 L\u00e5tskrivare \u00b7 Svenska r\u00f6tter',
+      hero_tagline: '\u201cD\u00e4r svensk melankoli m\u00f6ter bluesens r\u00e5a k\u00e4nsla \u2014 med en gnutta humor och sv\u00e4rta.\u201d',
+      hero_cta: 'Kontakta oss \u2192',
+      bio_label: 'Artisten',
+      bio_p1: 'Andreas L\u00e5ng skapar musik f\u00f6r de sena kv\u00e4llarna och de tidiga morgnarna. En veteran p\u00e5 den svenska rootsscenen har han hittat sin egen nisch som hedrar arvet fr\u00e5n den svenska visan \u2014 Cornelis, Afzelius \u2014 samtidigt som han tillf\u00f6r en modern, bluesf\u00e4rgad k\u00e4nsla.',
+      bio_p2: 'Hans konstn\u00e4rliga genombrott kom genom ett djupt kreativt samarbete med producenten Jonas Christophs. Tillsammans skapade de \u201cVisblues\u201d-soundet \u2014 avskalat men rikt i textur. Soundet n\u00e5dde nya h\u00f6jder genom den hyllade s\u00e5ngerskan Sharon Dyall, som har l\u00e5nat sin r\u00f6st till flera centrala sp\u00e5r.',
+      bio_p3: 'Andreas begr\u00e4nsas inte till en genre. Hans m\u00e5ngsidighet str\u00e4cker sig fr\u00e5n samarbeten med Sveriges fr\u00e4mste folkfl\u00f6jtist G\u00f6ran M\u00e5nsson till en crossover med den elektroniska scenen genom psychill-artisten Moonkin. Oavsett om han spelar solo eller med sitt band, prisar kritikerna hans f\u00f6rm\u00e5ga att balansera humor och sv\u00e4rta \u2014 vilket g\u00f6r hans shower till en djupt m\u00e4nsklig upplevelse.',
+      bio_attr: '\u2014 Svensk press',
+      bio_base_lbl: 'Bas',
+      bio_base_val: 'Stockholm, Sverige',
+      bio_genre_lbl: 'Genre',
+      bio_producer_lbl: 'Producent',
+      bio_streaming_lbl: 'Streaming',
+      collabs_label: 'Samarbeten',
+      collabs_title: 'En artist som bygger broar mellan v\u00e4rldar',
+      collab_sharon_role: 'Soulkopplingen',
+      collab_sharon_desc: 'En av Sveriges mest respekterade vokalister medverkar p\u00e5 centrala sp\u00e5r och tillf\u00f6r en dimension av jazz- och soulsofistikering.',
+      collab_goran_role: 'Folkkopplingen',
+      collab_goran_desc: 'Samarbetet p\u00e5 \u201cSent p\u00e5 jorden\u201d med denne legendariske fl\u00f6jtist bef\u00e4ster Andreas st\u00e4llning i den nordiska folkmusikv\u00e4rlden.',
+      collab_moonkin_role: 'Den elektroniska kopplingen',
+      collab_moonkin_desc: 'Remixen av \u201cMoonlight Run\u201d placerar Andreas i ett downtempo/psychill-sammanhang \u2014 perfekt f\u00f6r chillscener p\u00e5 medvetna festivaler.',
+      releases_label: 'Diskografi',
+      releases_title: 'Utvalda releaser',
+      release_stina_note: 'feat. Johann Laux & Daniel Svensson',
+      release_uppknappt_note: 'Det uppkn\u00e4ppta angreppss\u00e4ttet p\u00e5 blues',
+      release_nbbn_note: 'feat. Sharon Dyall \u00b7 Definitiv genre\u00f6verskridande samling',
+      offerings_label: 'Scenerbjudanden',
+      offerings_title: 'Tv\u00e5 format',
+      offering_troubadour_title: 'Trubaduren',
+      offering_troubadour_sub: 'Solo',
+      offering_troubadour_desc: 'Andreas i sin renaste form. Intimt ber\u00e4ttande, akustisk gitarr, direkt kontakt. Humor och sv\u00e4rta tar plats i rampljuset. Perfekt f\u00f6r visrum, middagar, bibliotek, intima klubbar.',
+      offering_friends_title: 'Andreas L\u00e5ng & V\u00e4nner',
+      offering_friends_sub: 'Band / Trio',
+      offering_friends_desc: 'Tillsammans med nyckelsamarbetspartners som Jonas Christophs. Dynamiskt, musikaliskt \u2014 studioljudet p\u00e5 scen. F\u00f6r festivaler, sommarscener och kulturevenemang.',
+      booking_label: 'Bokning',
+      booking_title: 'Ta med Andreas till din scen',
+      booking_text: 'Andreas passar lika bra i ett traditionellt visfestivalprogram som p\u00e5 en blues/roots-scen eller i en chilloutzon. Kopplingen till Sharon Dyall fungerar som en kvalitetsst\u00e4mpel som n\u00e5r en bredare publik. I en v\u00e4rld av polerad pop erbjuder Andreas n\u00e5got r\u00e5tt, \u00e4kta och djupt m\u00e4nskligt.',
+      booking_refs_title: 'Livereferenser',
+      footer_text: 'Management: <a href="https://dyallo.se">Dennis Dyallo</a> via <a href="https://echological.fm">Echological.fm</a> \u00b7 Bas: Stockholm, Sverige',
+      page_title: 'Andreas L\u00e5ng \u2014 Visblues & Svenska R\u00f6tter | Echological.fm',
+      meta_desc: 'Andreas L\u00e5ng \u00e4r en svensk viss\u00e5ngare och l\u00e5tskrivare som skapar \u00e4rlig musik i sk\u00e4rningspunkten mellan visa, blues och organisk roots. Bokning via Echological.fm.'
+    }
+  };
+
+  function switchLang(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (T[lang][key] != null) el.textContent = T[lang][key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (T[lang][key] != null) el.innerHTML = T[lang][key];
+    });
+    document.querySelectorAll('.lang-switch span').forEach(s => {
+      s.classList.toggle('active', s.dataset.lang === lang);
+    });
+    document.documentElement.lang = lang;
+    document.title = T[lang].page_title;
+    document.querySelector('meta[name="description"]').content = T[lang].meta_desc;
+    localStorage.setItem('lang', lang);
+  }
+
+  document.querySelectorAll('.lang-switch span').forEach(s => {
+    s.addEventListener('click', () => switchLang(s.dataset.lang));
+  });
+
+  const savedLang = localStorage.getItem('lang');
+  if (savedLang && savedLang !== 'en') switchLang(savedLang);
 </script>
 </body>
 </html>
